@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arquivo de Incidentes</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Arial", sans-serif;
+      background: radial-gradient(circle at top, #1a0000, #000000 70%);
+      color: #f2f2f2;
+      overflow-x: hidden;
+    }header {
+  padding: 40px;
+  text-align: center;
+  border-bottom: 2px solid #7a0000;
+}
+
+header h1 {
+  letter-spacing: 4px;
+  color: #ff3b3b;
+  margin-bottom: 10px;
+}
+
+header p {
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.log {
+  background: rgba(20, 0, 0, 0.85);
+  border-left: 4px solid #ff3b3b;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+}
+
+.log h2 {
+  color: #ff6a6a;
+  margin-top: 0;
+}
+
+.log p {
+  line-height: 1.6;
+}
+
+.redacted {
+  background: #000;
+  color: #000;
+  padding: 2px 6px;
+  margin: 0 4px;
+  cursor: pointer;
+}
+
+.redacted.revealed {
+  color: #ffb3b3;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  border-top: 1px solid #330000;
+}
+
+.warning {
+  color: #ff3b3b;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 50px;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+  </style>
+</head>
+<body><!-- TELA DE ACESSO --><div id="login" style="position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at top,#1a0000,#000 70%);display:flex;align-items:center;justify-content:center;z-index:9999;">
+  <div style="background:rgba(0,0,0,0.85);border:2px solid #7a0000;padding:40px;text-align:center;box-shadow:0 0 20px rgba(255,0,0,0.3);">
+    <h1 style="color:#ff3b3b;letter-spacing:3px;">ACESSO RESTRITO</h1>
+    <p style="opacity:0.8;">Insira a senha para continuar</p>
+    <input id="password" type="password" placeholder="Senha" style="padding:10px;width:200px;background:#000;border:1px solid #7a0000;color:#fff;" />
+    <br><br>
+    <button onclick="checkPassword()" style="padding:10px 20px;background:#7a0000;border:none;color:#fff;cursor:pointer;">ENTRAR</button>
+    <p id="error" style="color:#ff6a6a;margin-top:15px;min-height:20px;"></p>
+  </div>
+</div><div id="content" style="display:none;"><header>
+  <h1>ARQUIVO DE INCIDENTES</h1>
+  <p>Registro interno — acesso não autorizado será arquivado</p>
+</header><div class="container">  <div class="log">
+    <h2>Incidente #001</h2>
+    <p>
+      Um indivíduo identificado como <span class="redacted">████████</span> começou a desaparecer de registros públicos.
+      Fotografias foram corrompidas. Nomes apagados.
+    </p>
+    <p>
+      Apenas um pequeno grupo afirma lembrar dele.
+      Todos relatam a mesma sensação: <em>\"algo está faltando\"</em>.
+    </p>
+  </div>  <div class="log">
+    <h2>Incidente #002</h2>
+    <p>
+      Testemunhas relatam sonhos recorrentes com um <span class="redacted">teatro vazio</span>.
+      As cadeiras estão quebradas.
+      O palco permanece iluminado.
+    </p>
+    <p>
+      Uma voz pergunta repetidamente:
+      <br />
+      <strong>\"Você aceita lembrar?\"</strong>
+    </p>
+  </div>  <div class="log">
+    <h2>Incidente #003</h2>
+    <p>
+      Um local físico apresentou distorções espaciais.
+      Relógios pararam.
+      Estantes se repetiram.
+    </p>
+    <p>
+      Após o evento, o prédio estava intacto.
+      Nenhum registro oficial do ocorrido.
+    </p>
+  </div>  <div class="log">
+    <h2>Análise</h2>
+    <p>
+      Os eventos seguem um padrão.
+      Memória → Identidade → Existência.
+    </p>
+    <p>
+      Caso o fenômeno continue,
+      <span class="redacted">o mundo pode decidir esquecer</span>.
+    </p>
+  </div>  <div class="warning">
+    LEMBRAR É EXISTIR
+  </div></div><footer>
+  Documento incompleto. Parte do conteúdo foi <em>arquivado</em>.
+</footer><script>
+  const redacted = document.querySelectorAll('.redacted');
+
+  redacted.forEach(el => {
+    el.addEventListener('click', () => {
+      el.classList.toggle('revealed');
+    });
+  });
+  function checkPassword() {
+    const pass = document.getElementById('password').value.toLowerCase();
+    const error = document.getElementById('error');
+
+    if (pass === "lembrar") {
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+    } else if (pass === "esquecer") {
+      error.textContent = "Esquecer é mais fácil.";
+    } else if (pass === "existir") {
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+      document.body.style.filter = 'contrast(1.1)';
+    } else {
+      error.textContent = "Senha incorreta. Você já foi esquecido antes.";
+    }
+  }
+</script></div>
+</body>
+</html>
